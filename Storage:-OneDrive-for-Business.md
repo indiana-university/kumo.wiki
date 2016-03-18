@@ -1,6 +1,6 @@
 This document provides a walkthrough for registering an application with OneDrive for Business (Office365) and integrating that application with Kumo. This process is necessary to enable OneDrive for Business for use with Kumo.
 
-**Please Note**: OneDrive for Business refers to Microsoft's enterprise storage service. You can also integrate with [OneDrive](Storage:-OneDrive), Microsoft's personal storage service.
+**Please Note**: OneDrive for Business refers to Microsoft's enterprise storage service. You can also integrate with [[OneDrive|Storage%3A-OneDrive]], Microsoft's personal storage service.
 
 ## Register an Application
 1. Browse to the *Admin* section of your Office 365 portal.  
