@@ -1,6 +1,6 @@
 This document provides a walkthrough for registering an application with Google Drive and integrating that application with Kumo. This process is necessary to enable Google Drive for use with Kumo.
 
-##Register an Application  
+##Register a Google Drive Application  
 1. Browse to https://console.developers.google.com. Login with a Google account.
 2. Select **Create Project**.
 3. Enter project name and ID. 
@@ -23,7 +23,7 @@ This document provides a walkthrough for registering an application with Google 
 15. Set the Authorized Javascript Origins to `https://YOUR_KUMO_DOMAIN`.
 16. Click **Create Client ID**.
 
-##Integrate your Application with Kumo  
+##Integrate your Google Drive Application with Kumo  
 16. In a separate tab, browse to the Admin section of Kumo.
 17. Select `Google Drive` from the storage options dropdown and click **Add**.
 18. From the Client ID for Web application section of your Google Drive application, copy the following values to Kumo’s Google Drive configuration:  
