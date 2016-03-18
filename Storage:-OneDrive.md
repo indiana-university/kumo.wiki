@@ -2,7 +2,7 @@ This document provides a walkthrough for registering an application with OneDriv
 
 **Please Note**: OneDrive refers to Microsoft's personal storage service. You can also integrate with [[OneDrive for Business (Office365)|Storage%3a-OneDrive-for-Business]], Microsoft's enterprise storage service.
 
-## Register an Application
+## Register a OneDrive Application
 1. Browse to https://account.live.com/developers/applications and log in.
 2. Click **Create application**.
 3. Select an application name. We suggest `Kumo` or `Kumo - <name of your institution>`
@@ -15,7 +15,7 @@ This document provides a walkthrough for registering an application with OneDriv
  - Click **Save** to update your settings.  
 10. Browse back to the *API Settings* section from the navigation menu.
 
-## Integrate your Application with Kumo
+## Integrate your OneDrive Application with Kumo
 11. In a separate tab, browse to the Admin section of Kumo.
 12. Select `OneDrive` from the storage option dropdown and click **Add Option**.
 13. Expand the new *OneDrive* option.
