@@ -2,7 +2,7 @@ This document provides a walkthrough for registering an application with OneDriv
 
 **Please Note**: OneDrive for Business refers to Microsoft's enterprise storage service. You can also integrate with [[OneDrive|Storage%3A-OneDrive]], Microsoft's personal storage service.
 
-## Register an Application
+## Register a OneDrive for Business Application
 1. Browse to the *Admin* section of your Office 365 portal.  
 ![The Admin area selector in the Office 365 portal](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/1-browse-to-admin-section.png)  
 1. Under the Admin item at the bottom of the navigation menu, select **Azure AD**. If you do not have a Windows Azure subscription, you will be prompted to create one. *This Azure AD does not have to integrate with or in any way replace your on-premises Active Directory; it simply affords a link between a 3rd-party application (Kumo) and your Office 365 service.*  
@@ -35,7 +35,7 @@ This document provides a walkthrough for registering an application with OneDriv
 1. Click **Save** to commit the change.  
 ![Screencap of access delegation to Sharepoint Online](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/6-delegate-access.png)  
 
-## Integrate your Application with Kumo
+## Integrate your OneDrive for Business Application with Kumo
 12. In a separate tab, browse to the Admin section of Kumo.
 13. Select `OneDrive for Business` from the storage option dropdown and click **Add Option**.
 14. Set the *Service URL* to `https://<your Office365 domain>-my.sharepoint.com`
