@@ -1,6 +1,6 @@
 This document provides a walkthrough for registering an application with OneDrive and integrating that application with Kumo. This process is necessary to enable OneDrive for use with Kumo.
 
-**Please Note**: OneDrive (previously 'SkyDrive') is the brand name for Microsoft's personal storage service. You can also integrate with OneDrive for Business / Office365, Microsoft's enterprise storage service.
+**Please Note**: OneDrive (previously 'SkyDrive') refers to Microsoft's personal storage service. You can also integrate with OneDrive for Business (Office365), Microsoft's enterprise storage service.
 
 ## Create an Application
 1. Browse to https://account.live.com/developers/applications and log in.
