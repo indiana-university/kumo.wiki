@@ -32,11 +32,11 @@ See [Contact Us](Contact-Us)
 
 ## Service Components 
 ### Summary
-
 Kumo is comprised of three primary components:  
-1. A hosted Portal, at which a user can configure their storage preferences;
-2. An installed  Client, which manages a user’s drive mappings and moves data to/from the cloud;
-3. An Access Broker service, which facilitates cross-domain authentication between the Client and Portal.
+
+1. A hosted [Portal](#the-portal), at which a user can configure their storage preferences;
+2. A [Client](#the-client), which is installed on each workstation/VM and manages a user’s drive mappings and moves data to/from the cloud;
+3. An [Access Broker](#the-access-broker) service, which is a security module that facilitates cross-domain authentication between the Client and Portal.
 
 ### The Portal
 The Kumo Portal is a centralized web application and set of web services hosted by Indiana University.  When the user browses to the Portal, they are prompted to log in through the partner institution’s authentication service.  This is accomplished via federated authentication and coordination between Indiana University and the partner institution.  Once logged in, the user is presented with an array of storage options as described above.  
