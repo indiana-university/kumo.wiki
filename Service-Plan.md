@@ -7,11 +7,11 @@ Indiana University’s Kumo is designed to provide easy, ubiquitous access to a 
 #### In the Cloud
 The following cloud-based storage providers are supported by Kumo and connected as virtual drives:  
 
-- Box (personal, enterprise)
-- Dropbox
-- Google Drive
-- Microsoft OneDrive (personal)
-- Microsoft Office365 / OneDrive for Business (enterprise)  
+- [[Box|Storage%3a-Box]] (personal, enterprise)
+- [[Dropbox|Storage%3a-Dropbox]]
+- [[Google Drive|Storage%3a-Google-Drive]]
+- [[Microsoft OneDrive|Storage%3a-OneDrive]] (personal)
+- [[Microsoft OneDrive for Business / Office365|Storage%3a-OneDrive-for-Business]]  (enterprise)  
 
 Additional integrations can be developed within weeks pending demand and certain technical requirements.
 
@@ -26,7 +26,7 @@ Kumo currently supports Windows-based lab machines and virtual environments.  Su
 
 ### Contacts
 
-See [Contact Us](Contact-Us)
+See [[Contact Us|Contact-Us]]
 
 ## Service Components 
 ### Summary
