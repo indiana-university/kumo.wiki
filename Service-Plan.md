@@ -1,5 +1,5 @@
 ## Service Overview
-### Summary
+
 Indiana University’s Kumo is designed to provide easy, ubiquitous access to a user’s data wherever it is – in the cloud or on premise – from managed computing environments, including virtual systems and labs.  A user configures their storage preferences through a hosted web portal. These preferences are securely stored and can be updated by the user at any time. When that user logs into a supported lab machine or virtual environment, a desktop client automatically imports the user’s profile and links their storage through a series of virtual or network drives.  The user can then interact with their data through the OS file browser or an application’s Open/Save dialog.
 
 ### Supported Storage Environments
