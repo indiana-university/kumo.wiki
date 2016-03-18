@@ -1,6 +1,6 @@
 This document provides a walkthrough for registering an application with Dropbox and integrating that application with Kumo. This process is necessary to enable Dropbox for use with Kumo.
 
-## Register an Application  
+## Register a Dropbox Application  
 1. Browse to https://www.dropbox.com/developers/apps and log in.
 2. Click **Create app**
 3. You will be prompted to answer several questions:  
@@ -15,7 +15,7 @@ This document provides a walkthrough for registering an application with Dropbox
 8. Optional: Provide logos for your school in the App icons setting.
 9. Click **Save changes**
 
-## Integrate your Application with Kumo  
+## Integrate your Dropbox Application with Kumo  
 10.	In a separate tab, browse to the Admin section of Kumo.
 11.	Select `Dropbox` from the storage options dropdown and click **Add**.
 12.	From the Settings tab of your Dropbox application, copy the following values to Kumo’s Dropbox configuration:
