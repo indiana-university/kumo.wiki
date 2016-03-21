@@ -1,0 +1,195 @@
+This document describes how to configure your Kumo tenant to work with supported cloud storage services. 
+
+Skip directly to instructions for:
+
+- [Box](#box)
+- [Dropbox](#dropbox)
+- [Google Drive](#google-drive)
+- [OneDrive](#onedrive)
+- [OneDrive for Business](#onedrive-for-business)
+
+##OAuth2 
+
+OAuth2 is an authorization framework that enables resource owners (students, faculty, staff) to delegate access to their resources (cloud-based files) to 3rd party services (Kumo) without having to share their credentials. The OAuth2 [specification](http://tools.ietf.org/html/rfc6749) and a helpful [primer](https://www.digitalocean.com/community/tutorials/an-introduction-to-oauth-2) are available if you'd like to learn more.
+
+###Granting an Access Token
+
+In order to make a storage service available to your users a bit of configuration must be performed at both the storage service's site and in your Kumo admin portal. Specific instructions for each supported storage service are provider later in this document, but the general process is illustrated below. 
+
+![General illustration of OAuth2 workflow](https://github.com/indiana-university/kumo/blob/master/img/auth/1-token-grant.PNG)
+
+1. A Kumo administrator will create a Kumo application on the storage service's website. *Note*: For the purposes of OAuth2 your institution *does not* need to have to have any sort of pre-existing or enterprise agreement with the storage service in order to create this application. However, if you do have such an agreement in place you may wish to consult with the service owners at your institution prior to creating this application.) 
+2. This application will have a unique identifier and a shared secret that you'll set in a corresponding storage option in your Kumo portal. 
+3. A user visits the Kumo portal and elects to authorize Kumo to access their files on the storage service. The user will be redirected to the storage service's website where they will login and be prompted to explicitly delegate access to Kumo. This prompt typically includes information about the application that is requesting access, including the name of the application the scope of access requested. 
+4. The user grants access to the application and the storage service redirects the user back to your Kumo portal. The Kumo portal will fetch an API access token from the storage service on the user's behalf. 
+5. When the Kumo client launches, it will fetch this access token from the portal (after first authenticating with an Access Broker.)
+6. The Kumo client will use the API access token to make authenticated requests to the storage service's public API on the user's behalf.
+
+###Refreshing an Access Token
+
+The API access token granted by the storage service expires after roughly an hour. This is a security measure intended to mitigate the release of any single access token by a poorly coded application. OAuth2 specifies an optional workflow for refreshing an access token in order to provide for a seamless user experience. Most storage services have adopted this option. For increased security all token refresh operations are routed through the Kumo portal. The refresh workflow is illustrated below. 
+
+![Illustration of the API token refresh process](https://github.com/indiana-university/kumo/blob/master/img/auth/2-token-refresh.PNG)
+
+1. After some period of API use the access token will expire and the Kumo client will receive an HTTP 401 Unauthorized response from the storage service. 
+2. The Kumo client will request a new access token from the Kumo portal.
+3. The Kumo portal contacts the storage service to exchange the expired access token for new one. 
+4. This request is validated by the storage service and a new access token is returned to the portal. 
+5. The portal returns the new access token to the client. 
+6. The client retries the original API request with the new access token and a successful result is returned. 
+
+## Box
+
+### Register a Box Application  
+1. Browse to https://box.com/developers/services/edit/ and log in.
+2. Select an application name. We suggest `Kumo` or `Kumo - <name of your institution>`
+3. Click **Box Content** and then **Create Application** to create the application.
+4. Click **Configure your application** to continue.
+5. Under *General information* enter a support email address and the address for Kumo at your school.
+6. Under *OAuth2 parameters* set the redirect_uri to `https://YOUR_KUMO_DOMAIN/OAuth2/Authorize/Box` 
+7. Optional: Under Trademark images of the service provide logos for your school.
+8. Scroll to the bottom of the screen and click **Save Application** to finalize your settings.
+
+### Integrate your Box Application with Kumo  
+9. In a separate tab, browse to the Admin section of Kumo.
+10. Select `Box` from the storage options dropdown and click **Add**.
+11. From the OAuth2 parameters, copy the following values to Kumo’s Box configuration:
+ - *client_id* to *API Key*
+ - *client_secret* to *API Secret*
+12. Click *Save* to update your Kumo settings for Box.
+
+## Dropbox
+
+### Register a Dropbox Application  
+1. Browse to https://www.dropbox.com/developers/apps and log in.
+2. Click **Create app**
+3. You will be prompted to answer several questions:  
+ a. Select Dropbox API app;  
+ b. then select Files and datastores;  
+ c. then select No – my app needs access to files already on Dropbox;  
+ d. then select All file types  
+4. Select an application name. We suggest `Kumo` or `Kumo - &lt;name of your school&gt;`
+5. Click the **Settings** tab 
+6. Set the OAuth redirect URI to `https://YOUR_KUMO_DOMAIN/OAuth2/Authorize/Dropbox`
+7. Under the Details tab enter the address for Kumo at your school as the App website.
+8. Optional: Provide logos for your school in the App icons setting.
+9. Click **Save changes**
+
+### Integrate your Dropbox Application with Kumo  
+10.	In a separate tab, browse to the Admin section of Kumo.
+11.	Select `Dropbox` from the storage options dropdown and click **Add**.
+12.	From the Settings tab of your Dropbox application, copy the following values to Kumo’s Dropbox configuration:
+ - *App key* to *API Key*
+ - *App secret* to *API Secret*
+13.	Click **Save** to update your Kumo settings for Dropbox.
+
+### Development vs. Production
+Dropbox limits applications in ‘development’ mode to 100 users. This should be sufficient for small-scale pilots and testing. Prior to general Kumo release, you’ll need to apply for ‘production’ status, which removes the user limit. In lieu of letting Dropbox test your app you can create a short video showing them how users will authorize Kumo in the portal and access their files from the desktop.
+
+## Google Drive 
+
+### Register a Google Drive Application  
+1. Browse to https://console.developers.google.com. Login with a Google account.
+2. Select **Create Project**.
+3. Enter project name and ID. 
+ - For the *name* we suggest `Kumo` or `Kumo - <name of your institution>` 
+ - For the *ID* we suggest `kumo-<institution-name>`
+4. Check the Terms of Service box and click **Create**.
+5. From the Project Dashboard, click **Enable an API**.
+6. *Disable* any API that is enabled by default, including BigQuery API, Google Cloud SQL, Google Cloud Storage, and Google Cloud Storage JSON API.
+7. Locate the Drive API entry and click **Off**, then click **Enable**.
+8. From the left-side navigation menu, click **API Access**.
+9. Click **Create an OAuth 2.0 client ID...**. A modal dialog will pop up.
+10. Under *Branding Information*: 
+ - Set the *Product Name* to your application name from step 4.
+ - Set the *Homepage URL* to `https://YOUR_KUMO_DOMAIN`
+ - Optional: Set *Logo* to your school’s logo.
+11. Click **Next** to continue.
+12. Under *Client ID Settings*, select **Web Application**. 
+13. Under *Your Site or Hostname*, click the **(more options)** link.
+14. Set the Authorized Redirect URIs to `https://YOUR_KUMO_DOMAIN/OAuth2/Authorize/GoogleDrive`.
+15. Set the Authorized Javascript Origins to `https://YOUR_KUMO_DOMAIN`.
+16. Click **Create Client ID**.
+
+### Integrate your Google Drive Application with Kumo  
+16. In a separate tab, browse to the Admin section of Kumo.
+17. Select `Google Drive` from the storage options dropdown and click **Add**.
+18. From the Client ID for Web application section of your Google Drive application, copy the following values to Kumo’s Google Drive configuration:  
+ - *Client ID* to *API Key*  
+ - *Client Secret* to *API Secret*  
+19. Click **Save** to update your Kumo settings for Google Drive.
+
+## OneDrive
+
+**Please Note**: OneDrive refers to Microsoft's personal storage service. You can also integrate with [OneDrive for Business](#onedrive-for-business), Microsoft's enterprise storage service.
+
+### Register a OneDrive Application
+1. Browse to https://account.live.com/developers/applications and log in.
+2. Click **Create application**.
+3. Select an application name. We suggest `Kumo` or `Kumo - <name of your institution>`
+4. Click **I accept** to create the application.
+5. Set the Redirect domain to `https://YOUR_KUMO_DOMAIN/OAuth2/Authorize/SkyDrive`
+6. Click **Save** to update your settings.
+7. Optional:  
+ - Browse to the *Basic Information* section from the navigation menu.  
+ - Set *Logo* to your school’s logo.  
+ - Click **Save** to update your settings.  
+10. Browse back to the *API Settings* section from the navigation menu.
+
+### Integrate your OneDrive Application with Kumo
+11. In a separate tab, browse to the Admin section of Kumo.
+12. Select `OneDrive` from the storage option dropdown and click **Add Option**.
+13. Expand the new *OneDrive* option.
+14. From the *API Settings* section of your OneDrive application, copy the following values to Kumo’s OneDrive configuration:  
+ - *Client ID* to *API Key*  
+ - *Client Secret (v1)* to API Secret*  
+15. Click **Save** to update your Kumo settings for OneDrive.
+
+## OneDrive for Business 
+
+**Please Note**: OneDrive for Business refers to Microsoft's enterprise storage service. You can also integrate with [OneDrive](#onedrive), Microsoft's personal storage service.
+
+### Register a OneDrive for Business Application
+1. Browse to the *Admin* section of your Office 365 portal.  
+![The Admin area selector in the Office 365 portal](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/1-browse-to-admin-section.png)  
+1. Under the Admin item at the bottom of the navigation menu, select **Azure AD**. If you do not have a Windows Azure subscription, you will be prompted to create one. *This Azure AD does not have to integrate with or in any way replace your on-premises Active Directory; it simply affords a link between a 3rd-party application (Kumo) and your Office 365 service.*  
+![The Azure AD selector is under the Admin menu](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/2-choose-azure-ad.png)  
+1. In your new Azure AD, navigate to the **APPLICATIONS** tab and select **ADD**  
+![Adding an application within Azure AD](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/3-add-application.png)  
+1. In the popup dialog labeled *What do you want to do?* select **Add an application my organization is developing**.
+1. In the following dialog labeled *Tell us about your application* enter the following:  
+ - For *Name* enter `Kumo-Office365`  
+ - For *Type* select **Web Application and/or Web API**  
+1. Click the arrow to continue.
+1. In the following dialog labeled *App Properties* enter the following:  
+ - For *Sign-On URL* enter `https://<your-kumo-domain>`  
+ - For *App ID URI* enter `https://<your-kumo-domain>`  
+1. Click the check mark to finish creating the application.
+1. In the new *Kumo-Office365* application, select the **CONFIGURE** tab.  
+![Screencap of Configuration tab selection](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/4-configure-application.png)  
+1. Scroll to the section labeled *Keys*. 
+1. From the *Select duration* dropdown, select **2 Years**.  
+1. Click **Save** to commit the change. Notice that a Key value is now being displayed. 
+![Screencap of Key configuration](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/5-configure-keys.png)  
+1. Scroll to the section labeled *Single Sign-On section*.
+1. Under *Reply URL* add the value `https://<your-kumo-domain>/OAuth2/Authorize/OneDriveBusiness`
+1. Scroll to the section labeled *Permissions to other applications*.
+1. Click **Add application**
+1. Select **Office 365 SharePoint Online** from the catalog  
+1. Delegate the following permissions:  
+ - Read and write user files  
+ - Read user files  
+1. Click **Save** to commit the change.  
+![Screencap of access delegation to Sharepoint Online](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/6-delegate-access.png)  
+
+### Integrate your OneDrive for Business Application with Kumo
+12. In a separate tab, browse to the Admin section of Kumo.
+13. Select `OneDrive for Business` from the storage option dropdown and click **Add Option**.
+14. Set the *Service URL* to `https://<your Office365 domain>-my.sharepoint.com`
+15. From your Azure application configuration, copy and paste the following values to the Kumo configuration.  
+ -  *Azure Client ID* to *API Key*  
+ -  *Azure Key* to *API Secret*  
+![Screencap showing location of Client ID and Key](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/7-set-client-id-key.png)
+16. Click **Save** to update your Kumo settings for OneDrive for Business.
+
+
