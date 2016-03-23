@@ -1,9 +1,13 @@
+<pre>
+foo <b>foo</b> foo
+</pre>
+
 ## Installation
 
 ### Requirements
 
--[ ] Windows 7+ or Windows Server 2008+, joined to your domain  
--[ ] .Net 4.5 Framework
+ - Windows 7+ or Windows Server 2008+, joined to your domain  
+ - .Net 4.5 Framework
 
 ### Installer Flags
 
@@ -66,59 +70,61 @@ Open or create a login script and add the following script to the end of it.  Th
 
 #### With UAC *Enabled*
 
-UAC poses challenges when mapping a drive due to the fact Windows will in certain circumstances perform this operation with an elevated privilege token.  In this case the drive will be mapped but not visible to the user.  We’ve engineered the following solution to launch the client with the correct token:
-1.	Create a cmd script to run the following command.  You can store this script anywhere on the host machine.  In this example we’ll save the script to c:\login.cmd.
+UAC poses challenges when mapping a drive due to the fact Windows will in certain circumstances perform this operation with an elevated privilege token.  In this case the drive will be mapped but not visible to the user.  We’ve engineered the following solution to launch the client with the correct token:  
+  
+First, create a cmd script to run the following command.  You can store this script anywhere on the host machine.  In this example we’ll save the script to c:\login.cmd.  
+
+```
 start "" "c:\Program Files (x86)\Indiana University\Cloud Storage\Client\client.exe"
-2.	Create a scheduled task to run that script at user login.  This task can be imported from the XML shown in Figure 1.  A few notes: 
-a.	Line 5: change the Author to a user in your domain
-b.	Line 9: change the Command path to reference to location of the script in step 1.
-c.	Line 14: change the GroupId to ‘<YOUR DOMAIN>\Domain Users’ in order for the script from step 1 to be executed as the logged-in user.
+```
 
-    <?xml version="1.0" encoding="UTF-16"?>
-    <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
-      <RegistrationInfo>
-        <Date>2012-08-14T14:42:47.4641918</Date>
-        <Author>`IU-CV-XAIDMPTST\Administrator`</Author>
-      </RegistrationInfo>
-      <Actions Context="Author">
-        <Exec>
-          <Command>**C:\login.cmd**</Command>
-        </Exec>
-      </Actions>
-      <Principals>
-        <Principal id="Author">
-          <GroupId>ADS\Domain Users</GroupId>
-          <RunLevel>LeastPrivilege</RunLevel>
-        </Principal>
-      </Principals>
-      <Triggers>
-        <LogonTrigger>
-          <Enabled>true</Enabled>
-        </LogonTrigger>
-      </Triggers>
-      <Settings>
-        <MultipleInstancesPolicy>Parallel</MultipleInstancesPolicy>
-        <DisallowStartIfOnBatteries>true</DisallowStartIfOnBatteries>
-        <StopIfGoingOnBatteries>true</StopIfGoingOnBatteries>
-        <AllowHardTerminate>true</AllowHardTerminate>
-        <StartWhenAvailable>false</StartWhenAvailable>
-        <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>
-        <IdleSettings>
-          <StopOnIdleEnd>true</StopOnIdleEnd>
-          <RestartOnIdle>false</RestartOnIdle>
-        </IdleSettings>
-        <AllowStartOnDemand>true</AllowStartOnDemand>
-        <Enabled>true</Enabled>
-        <Hidden>false</Hidden>
-        <RunOnlyIfIdle>false</RunOnlyIfIdle>
-        <WakeToRun>false</WakeToRun>
-        <ExecutionTimeLimit>P3D</ExecutionTimeLimit>
-        <Priority>7</Priority>
-      </Settings>
-    </Task>
+Next, create a scheduled task to run that script at user login.  This task can be imported from the XML shown in Figure 1.  A few notes:  
+ 1. Line 5: change the Author to a user in your domain  
+ 2. Line 9: change the Command path to reference to location of the script in step 1.  
+ 3. Line 14: change the GroupId to ‘<YOUR DOMAIN>\Domain Users’ in order for the script from step 1 to be executed as the logged-in user.  
 
-Figure 1. Template for a scheduled task to run the command script on user login.
-
-
-## Configuration for WebDAV
+<pre>
+&lt;?xml version="1.0" encoding="UTF-16"?&gt;
+&lt;Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task"&gt;
+  &lt;RegistrationInfo&gt;
+    &lt;Date&gt;2012-08-14T14:42:47.4641918&lt;/Date&gt;
+    &lt;Author&gt;<b>IU-CV-XAIDMPTST\Administrator</b>&lt;/Author&gt;
+  &lt;/RegistrationInfo&gt;
+  &lt;Actions Context="Author"&gt;
+    &lt;Exec&gt;
+      &lt;Command&gt;<b>C:\login.cmd</b>&lt;/Command&gt;
+    &lt;/Exec&gt;
+  &lt;/Actions&gt;
+  &lt;Principals&gt;
+    &lt;Principal id="Author"&gt;
+      &lt;GroupId&gt;<b>ADS\Domain Users</b>&lt;/GroupId&gt;
+      &lt;RunLevel&gt;LeastPrivilege&lt;/RunLevel&gt;
+    &lt;/Principal&gt;
+  &lt;/Principals&gt;
+  &lt;Triggers&gt;
+    &lt;LogonTrigger&gt;
+      &lt;Enabled&gt;true&lt;/Enabled&gt;
+    &lt;/LogonTrigger&gt;
+  &lt;/Triggers&gt;
+  &lt;Settings&gt;
+    &lt;MultipleInstancesPolicy&gt;Parallel&lt;/MultipleInstancesPolicy&gt;
+    &lt;DisallowStartIfOnBatteries&gt;true&lt;/DisallowStartIfOnBatteries&gt;
+    &lt;StopIfGoingOnBatteries&gt;true&lt;/StopIfGoingOnBatteries&gt;
+    &lt;AllowHardTerminate&gt;true&lt;/AllowHardTerminate&gt;
+    &lt;StartWhenAvailable&gt;false&lt;/StartWhenAvailable&gt;
+    &lt;RunOnlyIfNetworkAvailable&gt;false&lt;/RunOnlyIfNetworkAvailable&gt;
+    &lt;IdleSettings&gt;
+      &lt;StopOnIdleEnd&gt;true&lt;/StopOnIdleEnd&gt;
+      &lt;RestartOnIdle&gt;false&lt;/RestartOnIdle&gt;
+    &lt;/IdleSettings&gt;
+    &lt;AllowStartOnDemand&gt;true&lt;/AllowStartOnDemand&gt;
+    &lt;Enabled&gt;true&lt;/Enabled&gt;
+    &lt;Hidden&gt;false&lt;/Hidden&gt;
+    &lt;RunOnlyIfIdle&gt;false&lt;/RunOnlyIfIdle&gt;
+    &lt;WakeToRun&gt;false&lt;/WakeToRun&gt;
+    &lt;ExecutionTimeLimit&gt;P3D&lt;/ExecutionTimeLimit&gt;
+    &lt;Priority&gt;7&lt;/Priority&gt;
+  &lt;/Settings&gt;
+&lt;/Task&gt;
+</pre>
 
