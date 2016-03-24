@@ -1,7 +1,3 @@
-<pre>
-foo <b>foo</b> foo
-</pre>
-
 ## Installation
 
 ### Requirements
