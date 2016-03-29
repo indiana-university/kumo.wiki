@@ -1,3 +1,9 @@
+## Sections 
+
+* [Installation](#installation)
+* [Client Configuration](#client-configuration)
+* [Windows Configuration](#windows-configuration)
+
 ## Installation
 
 ### Requirements
@@ -7,15 +13,15 @@
 
 ### Installer Flags
 
- - `NOSTARTUP`: The installer will by default create a Kumo Client startup item for all users of the system. Use this flag to prevent the creation of the startup item. If you use this flag, we've documented some [strategies](#auto-start-configuration) to launch the Kumo Client when a user session starts.
+ - `NOSTARTUP`: The installer will by default create a Kumo Client startup item for all users of the system. Use this flag to prevent the creation of the startup item. If you use this flag, we've documented some [strategies](#client-auto-start-strategies) to launch the Kumo Client when a user session starts.
 
 ### Notes
 
 In addition to the client executable, a [virtual file system driver](https://www.eldos.com/cbfs/spec.php#product) will be installed.
 
-## Configuration
+[Top](#sections)
 
-### Client Configuration
+## Client Configuration
 
 The Kumo Client executable has a settings file that can be customized to fit your environment. This file is located at `C:\Program Files (x86)\Indiana University\Kumo\Client\Client.exe.config`. The available customizations are listed here.
 
@@ -54,11 +60,11 @@ The message to show users when prompting them to create a profile.
 
 Allow users to choose to never again be prompted to create a storage profile again. 
 
+[Top](#sections)
 
+## Windows Configuration
 
-## OS Configuration
-
-### Auto-start Configuration
+### Client Auto-start Strategies
 
 By default a Kumo Client startup item will be created for all users. If you elected to install the Kumo Client with the `NOSTARTUP` flag, or startup items are disabled in your environment, you will need to do some extra work to ensure that the Kumo Client launches when the user's logs in. Two strategies are documented here based on whether your environment has [UAC](http://windows.microsoft.com/en-us/windows/what-is-user-account-control#1TC=windows-7) enabled.
 
@@ -144,7 +150,7 @@ WebDAV is an extension to HTTP that facilitates document management via mapped n
 This [improves Windows Explorer performance](http://support.microsoft.com/kb/2445570) when browsing WebDAV-based drives.
 
 **GPO location**: *User Configuration \ Windows Settings \ Internet Explorer Maintenance \ Connection/Automatic Browser Configuration \ Automatically detect configuration settings*  
-GPO setting: *Disabled*  
+**GPO setting**: *Disabled*  
 
 #### Prevent Windows from reverting the above ‘proxy’ GPO
 
@@ -157,7 +163,7 @@ Windows may overwrite the settings change made by the [Disable IE proxy auto-det
 
 By default, the WebClient service [does not support integrated authentication](http://support.microsoft.com/kb/943280) for servers that are mapped with a fully-qualified domain name (FQDN).  Since campus WebDAV servers are typically mapped with a FQDN, this will cause connectivity problems.  
 
-**Registry location**: HKLM\SYSTEM\CurrentControlSet\services\WebClient\Parameters
+**Registry location**: HKLM\SYSTEM\CurrentControlSet\services\WebClient\Parameters  
 **Registry setting**:  
   1. Add a new multi-string value named AuthForwardServerList. Double-click the value to modify it.
   2. Under Value data, add a wildcard entry for each domain in your institution; one per line. For example, for Indiana University this would be:  
@@ -170,8 +176,12 @@ By default, the WebClient service [does not support integrated authentication](h
 By default Microsoft Office applications will prompt the user for credentials when loading documents from a WebDAV.  This can be suppressed by [adding your campus domains to Windows’ Trusted Sites list](http://support.microsoft.com/kb/2019105).   
 
 **GPO location**: Computer Configuration \ Administrative Templates \ Windows Components \ Internet Explorer\Internet Control Panel \ Security Page \ Site to Zone Assignment List.  
-**GPO setting**: Enable Site to Zone Assignment and add https://*.<your domain> with a value of 2. Do this for every institutional domain your users will need to access.  
+**GPO setting**:  
+ 1. Enable Site to Zone Assignment  
+ 2. Add https://*.<your domain> with a value of 2. Do this for every institutional domain your users will need to access.  
 
 #### Apply Hotfix for WebClient
 
 The WebClient service is sometimes prone to erratic behavior.  Microsoft has issued a [hotfix](http://support.microsoft.com/kb/2548470) to address this behavior.  
+
+[Top](#sections)
