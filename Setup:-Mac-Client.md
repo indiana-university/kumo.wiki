@@ -1,3 +1,9 @@
+## Sections
+
+[Installation](#installation)  
+[Client Configuration](#client-configuration)  
+[OS Configuration](#os-configuration)  
+
 ## Installation
 
 ### Requirements
@@ -9,6 +15,8 @@
 ### Installation Notes
 
 OSXFUSE is a virtual file system driver for Mac OS X.
+
+[Top](#sections)
 
 ## Configuration
 
@@ -31,8 +39,12 @@ The message to show users when prompting them to create a profile.
 
 Allow users to choose to never again be prompted to create a storage profile again. 
 
-## Domain Requirements
+[Top](#sections)  
+
+## OS Configuration
 
 ### Domain Membership
 
 ### Kerberos TGT On Login
+
+[Top](#sections)  
