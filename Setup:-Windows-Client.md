@@ -1,8 +1,8 @@
 ## Sections 
 
-* [Installation](#installation)
-* [Client Configuration](#client-configuration)
-* [Windows Configuration](#windows-configuration)
+[Installation](#installation)  
+[Client Configuration](#client-configuration)  
+[OS Configuration](#os-configuration)  
 
 ## Installation
 
@@ -62,7 +62,7 @@ Allow users to choose to never again be prompted to create a storage profile aga
 
 [Top](#sections)
 
-## Windows Configuration
+## OS Configuration
 
 ### Client Auto-start Strategies
 
