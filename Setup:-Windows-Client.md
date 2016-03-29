@@ -7,7 +7,7 @@
 
 ### Installer Flags
 
- - `NOSTARTUP`: The installer will by default create a Kumo Client startup item for all users of the system. Use this flag to prevent the creation of the startup item. If you use this flag, we've documented some strategies to launch the Kumo Client when a session starts.
+ - `NOSTARTUP`: The installer will by default create a Kumo Client startup item for all users of the system. Use this flag to prevent the creation of the startup item. If you use this flag, we've documented some [strategies](#auto-start-configuration) to launch the Kumo Client when a user session starts.
 
 ### Notes
 
@@ -54,9 +54,13 @@ The message to show users when prompting them to create a profile.
 
 Allow users to choose to never again be prompted to create a storage profile again. 
 
+
+
+## OS Configuration
+
 ### Auto-start Configuration
 
-If you elected to install the Kumo Client with the `NOSTARTUP` flag, or startup items are disabled in your environment, you will need to do some extra work to ensure that the Kumo Client launches when the user's logs in. Two strategies are documented here based on whether your environment has [UAC](http://windows.microsoft.com/en-us/windows/what-is-user-account-control#1TC=windows-7) enabled.
+By default a Kumo Client startup item will be created for all users. If you elected to install the Kumo Client with the `NOSTARTUP` flag, or startup items are disabled in your environment, you will need to do some extra work to ensure that the Kumo Client launches when the user's logs in. Two strategies are documented here based on whether your environment has [UAC](http://windows.microsoft.com/en-us/windows/what-is-user-account-control#1TC=windows-7) enabled.
 
 #### With UAC *Disabled*
 
@@ -124,3 +128,50 @@ Next, create a scheduled task to run that script at user login.  This task can b
 &lt;/Task&gt;
 </pre>
 
+### Preventing Windows Explorer Drive Presentation Issues
+
+Windows Explorer may hide the virtual drives that are created by the Kumo client. This can be prevented by creating the following registry setting:  
+
+**Registry location**: *HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced*  
+**Registry setting**: create a new DWORD with the name SeparateProcess and a value of 1.  
+
+### Improving WebDAV connectivity
+
+WebDAV is an extension to HTTP that facilitates document management via mapped network drives. It is a common alternative to CIFS-based file shares and is prominently used by SharePoint. Windows provides a built-in WebDAV client which is managed by the WebClient service. However, Windows also has some default settings in place that can make managing WebDAV-based files a bit frustrating.  The following GPO and Registry settings are intended to improve that experience.  
+
+#### Disable IE proxy auto-detection
+
+This [improves Windows Explorer performance](http://support.microsoft.com/kb/2445570) when browsing WebDAV-based drives.
+
+**GPO location**: *User Configuration \ Windows Settings \ Internet Explorer Maintenance \ Connection/Automatic Browser Configuration \ Automatically detect configuration settings*  
+GPO setting: *Disabled*  
+
+#### Prevent Windows from reverting the above ‘proxy’ GPO
+
+Windows may overwrite the settings change made by the [Disable IE proxy auto-detection](#disable-ie-proxy-auto-detection) GPO above.  A registry setting can prevent this.  
+
+**Registry location**: *HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings\MigrateProxy*  
+**Registry setting**: create a new DWORD with a value of 1.
+
+#### Instruct the WebClient service to trust institutional domains
+
+By default, the WebClient service [does not support integrated authentication](http://support.microsoft.com/kb/943280) for servers that are mapped with a fully-qualified domain name (FQDN).  Since campus WebDAV servers are typically mapped with a FQDN, this will cause connectivity problems.  
+
+**Registry location**: HKLM\SYSTEM\CurrentControlSet\services\WebClient\Parameters
+**Registry setting**:  
+  1. Add a new multi-string value named AuthForwardServerList. Double-click the value to modify it.
+  2. Under Value data, add a wildcard entry for each domain in your institution; one per line. For example, for Indiana University this would be:  
+   - *.iu.edu
+   - *.indiana.edu
+   - *.iupui.edu
+
+#### Add Kumo-facing WebDAV domains to the IE Trusted Sites list
+
+By default Microsoft Office applications will prompt the user for credentials when loading documents from a WebDAV.  This can be suppressed by [adding your campus domains to Windows’ Trusted Sites list](http://support.microsoft.com/kb/2019105).   
+
+**GPO location**: Computer Configuration \ Administrative Templates \ Windows Components \ Internet Explorer\Internet Control Panel \ Security Page \ Site to Zone Assignment List.  
+**GPO setting**: Enable Site to Zone Assignment and add https://*.<your domain> with a value of 2. Do this for every institutional domain your users will need to access.  
+
+#### Apply Hotfix for WebClient
+
+The WebClient service is sometimes prone to erratic behavior.  Microsoft has issued a [hotfix](http://support.microsoft.com/kb/2548470) to address this behavior.  
