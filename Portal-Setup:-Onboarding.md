@@ -9,8 +9,8 @@ This document provides a checklist and guidance for configuring DNS, SSL certifi
 ### SSL Certificates 
 - [ ] Procure Server Authentication SSL certificate for your Kumo domain 
 - [ ] Send SSL certificate details to your Kumo service contact at Indiana University 
-- [ ] Secure domain name(s) for each Accesss Broker (min: 1, recommended: 2) 
-- [ ] Secure Client + Server Authentication SSL certificate(s) for each Access Broker 
+- [ ] Secure unique domain name for each Accesss Broker (min: 1, recommended: 2) 
+- [ ] Secure Client + Server Authentication SSL certificate for each Access Broker. The certificate subject name must correspond to the Access Broker domain name (no wildcard certificates.)
 
 ### Federated Authentication
 - [ ] Configure federation trust between your IdP and Kumo’s SP. 
