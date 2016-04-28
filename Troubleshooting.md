@@ -35,8 +35,8 @@ When a user logs into the Portal the institution's IdP sends a username with whi
 
 To determine the username sent by your IdP:
 
-1. Browse to https://<your-kumo-portal>/Claims.
-1. Note the value in the **Username** field. This is the username sent by the IdP.
+1. Browse to https://*your-kumo-portal*/Claims.
+1. Note the value in the *Username* field. **This is the username sent by the IdP.**
 
 To determine the UPN resolved by your Access Broker:
 
@@ -45,7 +45,7 @@ To determine the UPN resolved by your Access Broker:
 1. Open Windows Event Viewer and browse to the *Application* logs.
 1. Filter to logs for the service *KumoAccessBrokerAgent*
 1. Look for log entries of the format "Successfully completed task 'fetch authentication token for *UPN*'"
-1. Of those log entries find that appears to correspond with your account. This is your AD UPN.
+1. Of those log entries find that appears to correspond with your account. **This is your AD UPN.**
 
 
 
