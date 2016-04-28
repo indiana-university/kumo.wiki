@@ -9,14 +9,14 @@ When the Access Broker service starts it attempts to contact the Portal and regi
 
 ## Client
 
-**Client starts but fails with message, _"No authentication servers could be found to authenticate your session."_**
+**Client shows message on startup, _"No authentication servers could be found to authenticate your session."_**
 
 Upon starting up the Client requests a list of available Access Brokers from the Portal. If no Access Brokers are available the Client can't authenticate the user session.
 
 * Confirm that an Access Broker has been installed and that the service is running.
 * Confirm that an Access Broker has been marked as __enabled__ in the Agents > Access Brokers section of your admin Portal.
 
-**Client starts but fails with message, _"Your session could not be authenticated. Please ensure that your computer is joined to the domain."_**
+**Client shows message on startup, _"Your session could not be authenticated. Please ensure that your computer is joined to the domain."_**
 
 The Client must successfully connect to and perform domain authentication with an Access Broker prior to fetching a user's storage profile from the Portal.
 
