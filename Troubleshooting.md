@@ -9,6 +9,10 @@ When the Access Broker service starts it attempts to contact the Portal and regi
 
 ## Client
 
+**Client shows message on startup, _"An error occurred while sending the request."_**
+
+* Confirm that the machine running the Client has internet connectivity.
+
 **Client shows message on startup, _"No authentication servers could be found to authenticate your session."_**
 
 Upon starting up the Client requests a list of available Access Brokers from the Portal. If no Access Brokers are available the Client can't authenticate the user session.
@@ -24,3 +28,24 @@ The Client must successfully connect to and perform domain authentication with a
 * Confirm that the Client machine is joined to an AD domain.
 * Confirm that the Access Broker VM is joined to an AD domain.
 * If your institution runs multiple domains, confirm that the Client and Access Broker machines are joined to the same domain, or that a trust exists between the domains to which they are independently joined.
+
+**You have an existing storage profile but the Client prompts you to create one**
+
+When a user logs into the Portal the institution's IdP sends a username with which we associate the user's storage profile. When the Client attempts to fetch that profile it authenticates with an Access Broker, at which time the user's AD User Principal Name (UPN) is resolved. The UPN resolved by the Access Broker match the username sent by the IdP in order for the Client to receive the appropriate storage profile. If they are not the same the Portal will not return a storage profile and the user will be prompted to create one. In that case will need to modify your IdP configuration to send usernames in the same format as AD UPNs.
+
+To determine the username sent by your IdP:
+
+1. Browse to https://<your-kumo-portal>/Claims.
+1. Note the value in the **Username** field. This is the username sent by the IdP.
+
+To determine the UPN resolved by your Access Broker:
+
+1. Launch a Kumo client as a user for whom you'd expect a storage profile to exist.
+1. RDP to your Access Broker server
+1. Open Windows Event Viewer and browse to the *Application* logs.
+1. Filter to logs for the service *KumoAccessBrokerAgent*
+1. Look for log entries of the format "Successfully completed task 'fetch authentication token for *UPN*'"
+1. Of those log entries find that appears to correspond with your account. This is your AD UPN.
+
+
+
