@@ -31,8 +31,8 @@ SSL certificates are required to allow secure communication between all componen
 You will need procure one Server Authentication SSL certificate for your institution’s Kumo domain. In order to make the certificate available on the hosted Portal, you must provide your Kumo service contact at Indiana University with a .PFX file that includes both the public and private keys for this certificate.  Your service contact will work out the details with you about a secure method of transferring the .PFX and private key password.
 
 Portal Certificate Requirements:
-* Signed by a Trusted Root CA (e.g. InCommon)
-* Valid for Server Authentication, 
+* Must be signed by a Trusted Root CA (e.g. InCommon)
+* Must be valid for Server Authentication
 
 ### Access Broker Certificate 
 Each Kumo Access Broker must be secured with a Client + Server Authentication SSL certificate. The Client Authentication attribute is used to facilitate Mutual Certificate Authentication between the Access Broker and Portal web services. The Server Authentication attribute secures communication between the Access Broker and Kumo Client. 
