@@ -28,10 +28,20 @@ Consult your DNS system documentation for instructions on adding CNAME records.
 SSL certificates are required to allow secure communication between all components of Kumo, including the web portal, access brokers, clients, and end users.  To ensure a strong level of data encryption, all SSL certificates must use no less than a 2048 bit RSA encryption key and be issued by a globally trusted third party certificate authority such as InCommon or DigiCert (local domain CA’s will not be sufficient).
 
 ### Portal Certificate 
-You will need procure one Server Authentication SSL certificate for your institution’s Kumo domain. In order to make the certificate available on the hosted Portal, you must provide your Kumo service contact at Indiana University with a .PFX file that includes both the public and private keys for this certificate.  Your service contact will work out the details with you about a secure method of transferring the .PFX and private key password. 
+You will need procure one Server Authentication SSL certificate for your institution’s Kumo domain. In order to make the certificate available on the hosted Portal, you must provide your Kumo service contact at Indiana University with a .PFX file that includes both the public and private keys for this certificate.  Your service contact will work out the details with you about a secure method of transferring the .PFX and private key password.
+
+Portal Certificate Requirements:
+* Signed by a Trusted Root CA (e.g. InCommon)
+* Valid for Server Authentication, 
 
 ### Access Broker Certificate 
 Each Kumo Access Broker must be secured with a Client + Server Authentication SSL certificate. The Client Authentication attribute is used to facilitate Mutual Certificate Authentication between the Access Broker and Portal web services. The Server Authentication attribute secures communication between the Access Broker and Kumo Client. 
+
+Access Broker Certificate Requirements:
+* Must be signed by a Trusted Root CA (e.g. InCommon)
+* Must be valid for Client Authentication + Server Authentication,
+* Must have a `Subject Name` that is the same as the FQDN of the VM host on which the Access Broker service will run. (It cannot be a wildcard certificate.)
+* Must be imported to the Local Machine / Personal (My) certificate store.
 
 ## Federated Authentication 
 Federated authentication allows your users to securely log in to the Kumo portal using your institution’s login/SSO service.  You may need to consult your institution’s Identity Provider (IdP) documentation in order to complete some of these tasks. 
