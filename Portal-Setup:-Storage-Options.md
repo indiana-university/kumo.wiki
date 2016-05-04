@@ -90,26 +90,25 @@ Dropbox limits applications in ‘development’ mode to 100 users. This should 
 
 ### Register a Google Drive Application  
 1. Browse to https://console.developers.google.com. Login with a Google account.
-2. Select **Create Project**.
-3. Enter project name and ID. 
- - For the *name* we suggest `Kumo` or `Kumo - <name of your institution>` 
- - For the *ID* we suggest `kumo-<institution-name>`
-4. Check the Terms of Service box and click **Create**.
-5. From the Project Dashboard, click **Enable an API**.
-6. *Disable* any API that is enabled by default, including BigQuery API, Google Cloud SQL, Google Cloud Storage, and Google Cloud Storage JSON API.
-7. Locate the Drive API entry and click **Off**, then click **Enable**.
-8. From the left-side navigation menu, click **API Access**.
-9. Click **Create an OAuth 2.0 client ID...**. A modal dialog will pop up.
-10. Under *Branding Information*: 
- - Set the *Product Name* to your application name from step 4.
+1. In the *Select a project* dropdown select **Create Project**.
+1. Enter project name and ID. 
+ - For the *Project Name* we suggest `kumo - <name of your institution>` 
+1. Read and agree to the terms of service box and click **Create**.
+1. From the Project Dashboard, click **Overview**
+1. From the Google APIs tab, click **Drive API**.
+1. Click **Enable** to enable the *Drive API*.
+1. Click the **Go to Credentials** button that pops up.
+1. Under *Find out what kind of credentials you need* click the **Client ID** link.
+1. Click the **Configure consent screen** button.
+1. Under *OAuth consent screen*: 
+ - Set the *Product name shown to users* to your application name from step 4.
  - Set the *Homepage URL* to `https://YOUR_KUMO_DOMAIN`
- - Optional: Set *Logo* to your school’s logo.
-11. Click **Next** to continue.
-12. Under *Client ID Settings*, select **Web Application**. 
-13. Under *Your Site or Hostname*, click the **(more options)** link.
-14. Set the Authorized Redirect URIs to `https://YOUR_KUMO_DOMAIN/OAuth2/Authorize/GoogleDrive`.
-15. Set the Authorized Javascript Origins to `https://YOUR_KUMO_DOMAIN`.
-16. Click **Create Client ID**.
+ - Optional: Set *Product logo URL* to your school’s logo.
+1. Click **Save** to continue.
+1. Under *Application type* select **Web application**. A *Restrictions* section will appear.
+1. Set the Authorized Javascript Origins to `https://YOUR_KUMO_DOMAIN`.
+1. Set the Authorized Redirect URIs to `https://YOUR_KUMO_DOMAIN/OAuth2/Authorize/GoogleDrive`.
+1. Click **Create**. An *OAuth client* dialog will pop up. Don't close it!
 
 ### Integrate your Google Drive Application with Kumo  
 16. In a separate tab, browse to the Admin section of Kumo.
