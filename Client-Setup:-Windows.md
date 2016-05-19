@@ -64,17 +64,17 @@ Allow users to choose to never again be prompted to create a storage profile aga
 
 ## OS Configuration
 
-### Client Auto-start Strategies
+### Client Autostart Strategies
 
 By default a Kumo Client startup item will be created for all users. If you elected to install the Kumo Client with the `NOSTARTUP` flag, or startup items are disabled in your environment, you will need to do some extra work to ensure that the Kumo Client launches when the user's logs in. Two strategies are documented here based on whether your environment has [UAC](http://windows.microsoft.com/en-us/windows/what-is-user-account-control#1TC=windows-7) enabled.
 
-#### With UAC *Disabled*
+#### Autostart with UAC *Disabled*
 
 Open or create a login script and add the following script to the end of it.  This command launches the Kumo client and leaves it running in the background.
 
     start "" "c:\Program Files (x86)\Indiana University\Cloud Storage\Client\client.exe"
 
-#### With UAC *Enabled*
+#### Autostart With UAC *Enabled*
 
 UAC poses challenges when mapping a drive due to the fact Windows will in certain circumstances perform this operation with an elevated privilege token.  In this case the drive will be mapped but not visible to the user.  We’ve engineered the following solution to launch the client with the correct token:  
   
