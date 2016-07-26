@@ -124,25 +124,27 @@ Dropbox limits applications in ‘development’ mode to 100 users. This should 
 
 ### Register a OneDrive Application
 1. Browse to https://account.live.com/developers/applications and log in.
-2. Click **Create application**.
+2. Click **Add an app**.
 3. Select an application name. We suggest `Kumo` or `Kumo - <name of your institution>`
-4. Click **I accept** to create the application.
-5. Set the Redirect domain to `https://YOUR_KUMO_DOMAIN/OAuth2/Authorize/SkyDrive`
-6. Click **Save** to update your settings.
-7. Optional:  
+4. Click **Create application** to create the application.
+5. Under *Application Secrets* click **Generate New Password**. Copy the generated password to a text editor -- you'll need it later.  
+6. Under *Platforms* click **Add Platform**. 
+7. From the *Add Platform* pop-up click **Web**.
+8. Under the new *Web* panel, set the *Redirect URI* to `https://YOUR_KUMO_DOMAIN/OAuth2/Authorize/SkyDrive`. 
+9. *(Optional)* Under *Profile*:
  - Browse to the *Basic Information* section from the navigation menu.  
  - Set *Logo* to your school’s logo.  
  - Click **Save** to update your settings.  
-10. Browse back to the *API Settings* section from the navigation menu.
+10. Under *Advanced Options* check *Live SDK Support*.
+11. Click **Save** to update your settings.
 
 ### Integrate your OneDrive Application with Kumo
 11. In a separate tab, browse to the Admin section of Kumo.
 12. Select `OneDrive` from the storage option dropdown and click **Add Option**.
 13. Expand the new *OneDrive* option.
-14. From the *API Settings* section of your OneDrive application, copy the following values to Kumo’s OneDrive configuration:  
- - *Client ID* to *API Key*  
- - *Client Secret (v1)* to API Secret*  
-15. Click **Save** to update your Kumo settings for OneDrive.
+14. From the OneDrive application page copy the *Application ID* to the *API Key* field.
+15. From the your text editor or clipboard copy the application secret to *API Secret*  
+16. Click **Save** to update your Kumo settings for OneDrive.
 
 ## OneDrive for Business 
 
