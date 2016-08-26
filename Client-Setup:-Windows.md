@@ -3,6 +3,7 @@
 [Installation](#installation)  
 [Client Configuration](#client-configuration)  
 [OS Configuration](#os-configuration)  
+[Citrix Configuration](#citrix-configuration)
 
 ## Installation
 
@@ -185,3 +186,7 @@ By default Microsoft Office applications will prompt the user for credentials wh
 The WebClient service is sometimes prone to erratic behavior.  Microsoft has issued a [hotfix](http://support.microsoft.com/kb/2548470) to address this behavior.  
 
 [Top](#sections)
+
+## Citrix Configuration
+
+If you are publishing virtual applications or desktops with Citrix XenApp/XenDesktop you may run into an issue in which the Kumo client and/or other applications can remaining running and keep a session open after a user disconnects. For guidance on that please review [CTX891671](http://support.citrix.com/article/CTX891671) in the Citrix KB.
