@@ -54,3 +54,7 @@ By default a startup item is created for all users that will automatically launc
 It's also somewhat common for the client to be launched with elevated privileges, even if the user is not logged in as an administrator. As a result the storage can be mounted in such a way that it is not visible/available in the user's desktop session. The Kumo Client is able to detect that this is happening and will log it to the Windows Application log with the message, *The Kumo client has been launched with elevated permissions. If the user's desktop session is running with normal permissions then the drives mounted by Kumo will not be visible in Windows Explorer.*
 
 The best way that we've found to resolve both of these scenarios is to launch the Client using a Scheduled Task that executes immediately after login. Please refer to [Client Setup: Windows](https://github.com/indiana-university/kumo/wiki/Client-Setup:-Windows#with-uac-enabled) for information on how to create and configure this Scheduled Task.
+
+#### Windows: No drives are mapped and you see the error *“A volume has been accessed for which a file system driver is required that has not yet been loaded”* in the Windows Application event logs
+
+This occurs when our vended virtual file system driver does not get installed properly. This can be resolved by uninstalling and reinstalling the client on the affected machine.
