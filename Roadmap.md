@@ -19,6 +19,8 @@
  * macOS support
  * Improve user notifications and error messages
 
+# 2017 Q3 (early)
+
 **Portal**: _3.8.0_. 
- * Stretch goal: LTI 2.0 integration for Broadcast
- * Stretch goal: Google Drive file distribution via Broadcast
+ * LTI 2.0 integration for Broadcast
+ * Google Drive file distribution via Broadcast
