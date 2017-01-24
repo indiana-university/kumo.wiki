@@ -1,1 +1,1 @@
-Welcome to the kumo-help wiki!
+Welcome to the Kumo Wiki! Documents can be browsed via the menu at right. ->
