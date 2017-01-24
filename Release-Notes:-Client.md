@@ -11,7 +11,7 @@
 
 **New**: _Resumeable uploads_. All storage services except Box now support resumeable, 'chunked' uploads. This provides a better user experience when errors occur during the upload of large files. A failure of any one chunk will result in the retry of only that particular chunk, rather than the entire file.
 
-**New**: _Client-side modification times_. All storage services except OneDrive for Business (Office 365) now preserve client-side file creation and modification times. Files copied from the local filesystem to the cloud will now display the same created/modified times as their local counterparts. This is beneficial for users wishing to use Kumo to migrate data from local storage to the cloud.
+**New**: _Preservation of client-side modification times_. All storage services except OneDrive for Business (Office 365) now preserve client-side file creation and modification times. Files copied from the local filesystem to the cloud will now display the same created/modified times as their local counterparts. This is beneficial for users wishing to use Kumo to migrate data from local storage to the cloud.
 
 **Updated**: _Box accelerator nodes_. Box has deployed a series of upload accelerator services around the world. Kumo now takes advantage of these accelerators when uploading files.
 
