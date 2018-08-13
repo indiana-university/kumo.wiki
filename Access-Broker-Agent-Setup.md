@@ -28,4 +28,13 @@ You can disable the Access Broker at any time by unchecking the <em>Enabled</em>
 
 ## Ports
 
-The Access Broker will open a single TCP port (9091 by default) to receive HTTPS traffic from clients. You must ensure that this port is open to receive inbound traffic on all firewalls that sit between your deployed Clients and Access Brokers.
+The Access Broker will open a single TCP port (9091 by default) to receive HTTPS traffic from clients. You must ensure that this port is open to receive inbound traffic on all firewalls that sit between your deployed Clients and Access Brokers. Additionally, you will need to make sure the Access Broker agent can send requests to your Kumo portal.
+
+## Updating Certificates
+
+When the SSL certificate associated with your Access Broker expires, do the following:  
+
+1. Install a new certificate.  
+2. Uninstall the Access Broker.  
+3. Re-run the Access Broker installer.  
+4. Select the new certificate during installation.  
