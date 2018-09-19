@@ -41,7 +41,7 @@ The API access token granted by the storage service expires after roughly an hou
 ## Box
 
 ### Register a Box Application  
-1. Browse to https://box.com/developers/services/edit/ and log in.
+1. Browse to https://box.com/developers/console and log in.
 2. Select an application name. We suggest `Kumo` or `Kumo - <name of your institution>`
 3. Click **Box Content** and then **Create Application** to create the application.
 4. Click **Configure your application** to continue.
