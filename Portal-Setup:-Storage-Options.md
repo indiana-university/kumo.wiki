@@ -129,7 +129,8 @@ Dropbox limits applications in ‘development’ mode to 100 users. This should 
 4. Under *Support account types* keep the **single tenant** selected
 5. Under the *Redirect URI* set the *Redirect URI* to `https://YOUR_KUMO_DOMAIN/OAuth2/Authorize/SkyDrive`. 
 6. Click **Register** to create the application.
-7. Under *Certificates & secrets*, click on **New client secret**. Copy the generated password to a text editor -- you'll need it later.
+7. Under *Certificates & secrets*, click on **New client secret**. Give *Your Domain Name* as the Description and choose *Expires* time *Never*.
+8. Copy the generated password **Value** to a text editor -- you'll need it later.
 9. *(Optional)* Under *Branding*:
  - Upload new *Logo* to your school’s logo.  
  - You can fill the remaining fields *Home page URL*, *Terms of Services URL*, *Privacy Statement URL*    
