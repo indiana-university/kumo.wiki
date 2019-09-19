@@ -123,20 +123,17 @@ Dropbox limits applications in ‘development’ mode to 100 users. This should 
 **Please Note**: OneDrive refers to Microsoft's personal storage service. You can also integrate with [OneDrive for Business](#onedrive-for-business), Microsoft's enterprise storage service.
 
 ### Register a OneDrive Application
-1. Browse to https://account.live.com/developers/applications and log in.
-2. Click **Add an app**.
+1. Browse to https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade and log in.
+2. Under the *App registration* click on **New registration**.
 3. Select an application name. We suggest `Kumo` or `Kumo - <name of your institution>`
-4. Click **Create application** to create the application.
-5. Under *Application Secrets* click **Generate New Password**. Copy the generated password to a text editor -- you'll need it later.  
-6. Under *Platforms* click **Add Platform**. 
-7. From the *Add Platform* pop-up click **Web**.
-8. Under the new *Web* panel, set the *Redirect URI* to `https://YOUR_KUMO_DOMAIN/OAuth2/Authorize/SkyDrive`. 
-9. *(Optional)* Under *Profile*:
- - Browse to the *Basic Information* section from the navigation menu.  
- - Set *Logo* to your school’s logo.  
+4. Under *Support account types* keep the **single tenant** selected
+5. Under the *Redirect URI* set the *Redirect URI* to `https://YOUR_KUMO_DOMAIN/OAuth2/Authorize/SkyDrive`. 
+6. Click **Register** to create the application.
+7. Under *Certificates & secrets*, click on **New client secret**. Copy the generated password to a text editor -- you'll need it later.
+9. *(Optional)* Under *Branding*:
+ - Upload new *Logo* to your school’s logo.  
+ - You can fill the remaining fields *Home page URL*, *Terms of Services URL*, *Privacy Statement URL*    
  - Click **Save** to update your settings.  
-10. Under *Advanced Options* check *Live SDK Support*.
-11. Click **Save** to update your settings.
 
 ### Integrate your OneDrive Application with Kumo
 11. In a separate tab, browse to the Admin section of Kumo.
