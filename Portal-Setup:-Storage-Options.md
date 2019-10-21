@@ -126,7 +126,7 @@ Dropbox limits applications in ‘development’ mode to 100 users. This should 
 1. Browse to https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade and log in.
 2. Under the *App registration* click on **New registration**.
 3. Select an application name. We suggest `Kumo` or `Kumo - <name of your institution>`
-4. Under *Support account types* keep the **single tenant** selected
+4. Under *Support account types* select the **Accounts in any organizational directory (Any Azure AD directory - Multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)**. 
 5. Under the *Redirect URI* set the *Redirect URI* to `https://YOUR_KUMO_DOMAIN/OAuth2/Authorize/SkyDrive`. 
 6. Click **Register** to create the application.
 7. Under *Certificates & secrets*, click on **New client secret**. Give *Your Domain Name* in the Description and choose *Expires* time *Never*.
@@ -141,7 +141,7 @@ Dropbox limits applications in ‘development’ mode to 100 users. This should 
 12. Select `OneDrive` from the storage option dropdown and click **Add Option**.
 13. Expand the new *OneDrive* option.
 14. From the OneDrive application page copy the *Application ID* to the *API Key* field.
-15. From the your text editor or clipboard copy the application secret to *API Secret*  
+15. From your text editor or clipboard copy the application secret to *API Secret*  
 16. Click **Save** to update your Kumo settings for OneDrive.
 
 ## OneDrive for Business 
