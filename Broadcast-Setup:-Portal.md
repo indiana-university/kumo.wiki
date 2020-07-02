@@ -72,3 +72,7 @@ Your canvas admin will now need to add the Broadcast LTI application. To do this
 3. A URL that provides the Broadcast LTI cartridge XML. This URL will be: https://<your-Kumo-domain>/Broadcast/LTI
 
 This completes the Canvas integration section for Broadcast. If you have any questions, please contact kumo@iu.edu.
+
+## OneDrive for Business
+
+Coming soon!
