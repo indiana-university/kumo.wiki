@@ -76,3 +76,7 @@ This completes the Canvas integration section for Broadcast. If you have any que
 ## OneDrive for Business
 
 Coming soon!
+
+## Google Drive
+
+Coming soon!
