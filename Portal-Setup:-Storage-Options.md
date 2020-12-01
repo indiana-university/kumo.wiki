@@ -8,11 +8,11 @@ Skip directly to instructions for:
 - [OneDrive](#onedrive)
 - [OneDrive for Business](#onedrive-for-business)
 
-##OAuth2 
+## OAuth2 
 
 OAuth2 is an authorization framework that enables resource owners (students, faculty, staff) to delegate access to their resources (cloud-based files) to 3rd party services (Kumo) without having to share their credentials. The OAuth2 [specification](http://tools.ietf.org/html/rfc6749) and a helpful [primer](https://www.digitalocean.com/community/tutorials/an-introduction-to-oauth-2) are available if you'd like to learn more.
 
-###Granting an Access Token
+### Granting an Access Token
 
 In order to make a storage service available to your users a bit of configuration must be performed at both the storage service's site and in your Kumo admin portal. Specific instructions for each supported storage service are provider later in this document, but the general process is illustrated below. 
 
@@ -25,7 +25,7 @@ In order to make a storage service available to your users a bit of configuratio
 5. When the Kumo client launches, it will fetch this access token from the portal (after first authenticating with an Access Broker.)
 6. The Kumo client will use the API access token to make authenticated requests to the storage service's public API on the user's behalf.
 
-###Refreshing an Access Token
+### Refreshing an Access Token
 
 The API access token granted by the storage service expires after roughly an hour. This is a security measure intended to mitigate the release of any single access token by a poorly coded application. OAuth2 specifies an optional workflow for refreshing an access token in order to provide for a seamless user experience. Most storage services have adopted this option. For increased security all token refresh operations are routed through the Kumo portal. The refresh workflow is illustrated below. 
 
