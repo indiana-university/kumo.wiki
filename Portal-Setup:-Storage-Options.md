@@ -129,25 +129,25 @@ Dropbox limits applications in ‘development’ mode to 500 users. This should 
 **Please Note**: OneDrive refers to Microsoft's personal storage service. You can also integrate with [OneDrive for Business](#onedrive-for-business), Microsoft's enterprise storage service.
 
 ### Register a OneDrive Application
-1. Browse to https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade and log in.
+1. Browse to [Azure App registrations page](https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade) and log in.
 2. Under the *App registration* click on **New registration**.
 3. Select an application name. We suggest `Kumo` or `Kumo - <name of your institution>`
-4. Under *Support account types* select the **Accounts in any organizational directory (Any Azure AD directory - Multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)**. 
-5. Under the *Redirect URI* set the *Redirect URI* to `https://YOUR_KUMO_DOMAIN/OAuth2/Authorize/SkyDrive`. 
+4. Under *Support account types* select the **Accounts in any organizational directory (Any Azure AD directory - Multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)**. Learn more about [how to specify who can use the application](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app#register-an-application).
+5. Under the *Redirect URI* make sure the type is set to `Web` and set the *Redirect URI* to `https://YOUR_KUMO_DOMAIN/OAuth2/Authorize/SkyDrive`. 
 6. Click **Register** to create the application.
 7. Under *Certificates & secrets*, click on **New client secret**. Give *Your Domain Name* in the Description and choose *Expires* time *Never*.
 8. Copy the generated password **Value** to a text editor -- you'll need it later.
 9. *(Optional)* Under *Branding*:
- - Upload new *Logo* to your school’s logo.  
- - You can fill the remaining fields *Home page URL*, *Terms of Services URL*, *Privacy Statement URL*    
- - Click **Save** to update your settings.  
+    - Upload new *Logo* to your school’s logo.  
+    - You can fill the remaining fields *Home page URL*, *Terms of Services URL*, *Privacy Statement URL*    
+    - Click **Save** to update your settings.  
 
 ### Integrate your OneDrive Application with Kumo
 11. In a separate tab, browse to the Admin section of Kumo.
 12. Select `OneDrive` from the storage option dropdown and click **Add Option**.
 13. Expand the new *OneDrive* option.
-14. From the OneDrive application page copy the *Application ID* to the *API Key* field.
-15. From your text editor or clipboard copy the application secret to *API Secret*  
+14. From the OneDrive application page copy the *Application (client) ID* to the *API Key* field.
+15. From Step 8 or your text editor copy the application secret to *API Secret*  
 16. Click **Save** to update your Kumo settings for OneDrive.
 
 ## OneDrive for Business 
@@ -155,69 +155,33 @@ Dropbox limits applications in ‘development’ mode to 500 users. This should 
 **Please Note**: OneDrive for Business refers to Microsoft's enterprise storage service. You can also integrate with [OneDrive](#onedrive), Microsoft's personal storage service.
 
 ### Register a OneDrive for Business Application
-1. Browse to the *Admin* section of your Office 365 portal.  
-
-![The Admin area selector in the Office 365 portal](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/1-browse-to-admin-section.png)  
-
-2. Under the Admin item at the bottom of the navigation menu, select **Azure AD**. If you do not have a Windows Azure subscription, you will be prompted to create one. *This Azure AD does not have to integrate with or in any way replace your on-premises Active Directory; it simply affords a link between a 3rd-party application (Kumo) and your Office 365 service.*  
-
-![The Azure AD selector is under the Admin menu](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/2-choose-azure-ad.png)  
-
-3. In Azure AD, navigate to the **App registrations** blade and select **New application registration**  
-
-![Adding an application within Azure AD](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/odfb-app-regs.png)  
-
-4. In the *Create* blade enter the following:  
-   - For *Name* enter `Kumo-Office365`.  
-   - For *Application type* select **Web App / API**.   
-   - For *Sign-on URL* enter `https://<your-kumo-domain>`.  
-   - Click **Create** to continue.  
-
-![Azure AD app creation dialog](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/odfb-new-app.png)  
-
-5. Click on the entry for your new Kumo app, then click on the **Settings** tab.  
-6. Click on **Reply URLs** blade.  
-   - Add the value `https://<your-kumo-domain>/OAuth2/Authorize/OneDriveBusiness`.    
-   - Click **Save** to continue.    
-
-![Screencap of Reply URLs blade](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/odfb-settings.png)  
-
-7. Click on **Required Permissions** blade, then click **Add**.  
-8. Click **Select an API**  
-   - Choose *Office 365 SharePoint Online (Microsoft.SharePoint)*.   
-   - Click **Select** to continue. You will automatically be taken to the *Enable Access* blade.  
-
-![Screencap of API Selection](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/odfb-perms-1.png)  
-
-9. On the *Enable Access* blade scroll down to *Delegated Permissions* . 
-   - Check *Read user files*.
-   - Check *Read and write user files*.  
-   - Click **Select** to continue.  
-
-![Screencap of API Permissions](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/odfb-perms-2.png)  
-
-10. Click the **Keys** blade. Under *Passwords* enter the following:  
-    - For *Description* enter `Kumo`.  
-    - For *Expires* select *Never Expires*.  
-    - Click **Save** to continue. 
-
-![Screencap of Key configuration](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/odfb-keys.png)  
-
-11. A new key value will be shown. Leave this tab open, or copy the key to your clipboard.  
-
-![Screencap showing location of Client ID](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/odfb-admin-key.png)  
+1. Browse to [Azure App registrations page](https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade) and log in.   
+2. Under the *App registration* click on **New registration**.
+3. For *Name* enter `Kumo-Office365`.
+4. Under *Support account types* select the **Accounts in this organizational directory only (Your University only - Single tenant)**. Learn more about [how to specify who can use the application](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app#register-an-application).
+5. Under the *Redirect URI* make sure the type is set to `Web` and set the *Redirect URI* to `https://<your-kumo-domain>/OAuth2/Authorize/OneDriveBusiness`. 
+6. Click **Register** to create the application.
+7. Under Manage >> *API Permissions*,
+   - Click on *Add a permission*
+   - Search for *Office 365 SharePoint Online (Microsoft.SharePoint)* and click on *Delegated Permissions*
+   - At MyFiles Section >> Check *MyFiles.Read/Read user files* and *MyFiles.Write/Read and write user files*.
+   - Click on *Add Permissions* 
+8. Under Manage >> *Certificates & secrets*, click on **New client secret**. Give *Your Domain Name* in the Description and choose *Expires* time *Never*.
+9. Copy the generated password **Value** to a text editor -- you'll need it later.
+10. *(Optional)* Under *Branding*:
+    - Upload new *Logo* to your school’s logo.  
+    - You can fill the remaining fields *Home page URL*, *Terms of Services URL*, *Privacy Statement URL*    
+    - Click **Save** to update your settings.    
 
 ### Integrate your OneDrive for Business Application with Kumo
 
-12. In a separate tab, browse to the Admin section of Kumo.
-13. Select `OneDrive for Business` from the storage option dropdown and click **Add Option**.
-14. Set the *Service URL* to `https://<your Office365 domain>-my.sharepoint.com`.
-15. From your Azure application configuration, copy and paste the following values to the Kumo configuration.  
-    -  *Application ID* to *API Key*  
-    -  The application key from Step 11 to *API Secret*  
+11. In a separate tab, browse to the Admin section of Kumo.
+12. Select `OneDrive for Business` from the storage option dropdown and click **Add Option**.
+13. Set the *Service URL* to `https://<your Office365 domain>-my.sharepoint.com`.
+14. From your Azure application configuration, copy and paste the following values to the Kumo configuration.  
+    -  *Application (client) ID* to *API Key*  
+    -  The application key from Step 9 to *API Secret*  
 
-![Screencap showing location of Client ID](https://github.com/indiana-university/kumo/blob/master/img/storage/o365/odfb-admin-id.png)  
-
-16. Click **Save** to update your Kumo settings for OneDrive for Business.
+15. Click **Save** to update your Kumo settings for OneDrive for Business.
 
 
