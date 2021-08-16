@@ -7,11 +7,11 @@ Indiana University’s Kumo is designed to provide easy, ubiquitous access to a 
 #### In the Cloud
 The following cloud-based storage providers are supported by Kumo and connected as virtual drives:  
 
-- [[Box|Storage%3a-Box]] (personal, enterprise)
-- [[Dropbox|Storage%3a-Dropbox]]
-- [[Google Drive|Storage%3a-Google-Drive]]
-- [[Microsoft OneDrive|Storage%3a-OneDrive]] (personal)
-- [[Microsoft OneDrive for Business / Office365|Storage%3a-OneDrive-for-Business]]  (enterprise)  
+- [[Box|Portal-Setup:-Storage-Options#box]] (personal, enterprise)
+- [[Dropbox|Portal-Setup:-Storage-Options#dropbox]]
+- [[Google Drive|Portal-Setup:-Storage-Options#google-drive]]
+- [[Microsoft OneDrive|Portal-Setup:-Storage-Options#OneDrive]] (personal)
+- [[Microsoft OneDrive for Business / Office365|Portal-Setup:-Storage-Options#oneDrive-for-Business]]  (enterprise)   
 
 Additional integrations can be developed within weeks pending demand and certain technical requirements.
 
@@ -22,7 +22,7 @@ The following file servers are mounted directly as network drives via user-enter
 
 ### Supported Operating Environments
 
-Kumo currently supports Windows-based lab machines and virtual environments.  Support for Mac OS X is in beta.
+Kumo currently supports Windows-based lab machines and virtual environments. 
 
 ### Contacts
 
@@ -78,12 +78,12 @@ A user’s authorization to connect to a given file server cannot be verified wh
 ### The Access Broker
 The Access Broker utilizes two separate mechanisms to help the Portal positively identify the Client’s user.  Client – Access Broker authentication is provided by the integrated (Kerberos) authentication features of the Active Directory Domain Services role in Windows Server 2008+.  Access Broker – Portal authentication is provided by a mutual validation of SSL certificates.  During the Access Broker installation process, the administrator is required to provide an SSL certificate (and hostname) by which the Access Broker will identify itself to the Portal.  The Access Broker then registers itself with the Portal with this hostname, however it cannot serve requests until it is manually enabled by the administrator in a secure section of the Portal.  All future Access Broker – Portal requests will use mutual certificate authentication to positively verify client/server identities.
 
-###The Client
-####Authorization to Access Storage Profiles
+### The Client
+#### Authorization to Access Storage Profiles
 The Portal requires that any request relating to a particular user’s storage profile be accompanied by a specific authorization token in the HTTP request header.  When the Client is launched it requests this authorization token from the Access Broker, which in turn requests it from the Portal.  Each request is authenticated using the mechanism described in the section above.  Upon positively identifying the Client’s user, the Portal will release the authorization token back to the Access Broker, which in turn releases it to the Client.  The Client stores this token in memory and attaches it to any subsequent request of the Portal.  The token expires after one hour, at which time the Client must request a new token from the Access Broker.
 
-####Authorization to Access Cloud-Based Data
+#### Authorization to Access Cloud-Based Data
 Access to cloud-based data for a particular user is authorized by the OAuth 2.0 access tokens that are released to the Client by the Portal.  The authorization tokens expire after a set period of time – typically one hour – after which the Client will send a request to the Portal to refresh the cloud provider access token for the given provider and user.  This expiration/reauthorization process is a standard part of the OAuth 2.0 workflow.
 
-####Authorization to Access On-Premises Data
+#### Authorization to Access On-Premises Data
 Access to on-premises data is authorized by the domain-level permissions for the file server in question.
