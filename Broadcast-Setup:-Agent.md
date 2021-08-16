@@ -1,1 +1,1 @@
-### <span style="color: red">*This is effectively IU-only now. Please visit IU GitHub repository for instructions on how to install the [kumo-agent-broadcast-local](https://github.iu.edu/UITS-SSL/kumo-agent-broadcast-local)*</span>
+### <span style="color: red">*This is effectively the IU-only now. Please visit IU GitHub repository for instructions on how to install the [kumo-agent-broadcast-local](https://github.iu.edu/UITS-SSL/kumo-agent-broadcast-local)*</span>
