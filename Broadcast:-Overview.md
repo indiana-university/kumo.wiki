@@ -16,19 +16,12 @@ The following 3rd-party services are currently supported by Broadcast:
 
 ### Storage Platforms
 
-* Box (Enterprise)
+* OneDrive for Business (Enterprise)
 * Local File Storage
 
 ## Configuring Broadcast
 
 * Instructions for configuring [Broadcast with *Canvas*](https://github.com/indiana-university/kumo/wiki/Broadcast-Setup:-Portal#canvas)
-* Instructions for configuring [Broadcast with *Box*](https://github.com/indiana-university/kumo/wiki/Broadcast-Setup:-Portal#box)
+* Instructions for configuring [Broadcast with *OneDrive for Business*](https://github.com/indiana-university/kumo/wiki/Broadcast-Setup:-Portal#onedrive-for-business)
 * Instructions for configuring [Broadcast with *Local File Servers*](https://github.com/indiana-university/kumo/wiki/Broadcast-Setup:-Agent)
 
-## Planned Support for Additional Learning Management Systems
-
-Broadcast requires access to a course's roster, and prior to version 2.0 of the LTI specification there was no standard way to access this information. Fortunately, LTI 2.0 does support a common interface for accessing roster information. We anticipate that we can add support for an LMS when it adopts LTI 2.0.
-
-## Planned Support for Additional Storage Platforms
-
-Broadcast requires enterprise/domain-wide elevated privileges in order to distribute files. Box, Google Drive, and (possibly) OneDrive for Business are the only storage providers known to us that support this kind of privilege elevation, and we do plan to develop support for these platforms. If you know of other providers that might work with Broadcast, let us know by [opening an issue](https://github.com/indiana-university/kumo/issues) or contacting kumo@iu.edu.
