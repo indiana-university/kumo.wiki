@@ -1,5 +1,31 @@
-# 3.3.0-beta1 
-**01/24/2017**
+**3.3.4** (**05/14/2021**)
+
+*  Added support for Google Drive and OneDrive folders with more than 1000 files.
+
+**3.3.3** (**11/14/2018**)
+
+* Fixed an issue with uploads to Google Drive.
+
+**3.3.2** (**05/30/2018**)
+
+* Updated Client to use Tls 1.2
+
+**3.3.1** (**8/3/2017**)
+
+* Fixed: Dropbox could sometimes fail to open files or list folder contents. 
+
+**3.3.0** (**5/25/2017**)
+
+* New: Video streaming
+* New: Support for Dropbox APIv2
+* New: Preservation of client-side file creation/modification times.
+* New: The amount of disk cache space allocated to each user is now configurable via the 'maxCacheSizeInBytes' setting in client.exe.config. (default: 1GB).
+* Improved: The local file caching system now performs better with large files and reduces local disk consumption. (The client is now more selective about which parts of a file it downloads.)
+* Fixed: The client could become unresponsive when attempting to retrieve a deleted file
+* Fixed: The file transfer progress indicator could disappear unexpectedly
+* Fixed: A 'FileLoadException' could be thrown on some Windows 10 machines following an upgrade to 1607 or 1703.
+
+# 3.3.0-beta1 (**01/24/2017**)
 
 **New**: _Streaming video support_. Video files will now start playing within seconds and allow users to skip back/ahead in playback.  
 
