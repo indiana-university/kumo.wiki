@@ -1,6 +1,3 @@
-## Announcements
-* Kumo ADFS Server was updated successfully
-
 ## Kumo
 Kumo enables students, faculty, and staff to easily access their files wherever they are, from any managed computer on campus, including lab workstations and virtual environments such as Citrix XenApp and XenDesktop. Users access files via mounted drives in Windows Explorer and Open/Save dialogs in applications. These drives are silently setup by the Kumo client and are ready to go within seconds of logging in. Files are accessed on demand by the client rather than synced, which minimizes local storage requirements, and all file I/O occurs strictly between the cloud service and the user's machine.
 
