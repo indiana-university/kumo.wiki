@@ -1,6 +1,6 @@
 Welcome to the Kumo Wiki! 
-
-## The Kumo Resource Documents for Future Tenants
+- [Kumo - A Cloud Storage Connector](https://github.com/indiana-university/kumo/wiki/Kumo-Cloud-Storage-Connector)
+## The Kumo Resource Documents
 - [1. Introduction To Kumo Service Plan](https://github.com/indiana-university/kumo/wiki/Service-Plan)
 - [2. Onboarding](https://github.com/indiana-university/kumo/wiki/Portal-Setup:-Onboarding)
 - [3. Access Broker Agent Setup](https://github.com/indiana-university/kumo/wiki/Access-Broker-Agent-Setup)
