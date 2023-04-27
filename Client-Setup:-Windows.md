@@ -14,7 +14,7 @@
 
 ### Installer Flags
 
- - `NOSTARTUP`: The installer will by default create a Kumo Client startup item for all users of the system. Use this flag to prevent the creation of the startup item. If you use this flag, we've documented some [strategies](#client-auto-start-strategies) to launch the Kumo Client when a user session starts.
+ - `NOSTARTUP`: The installer will by default create a Kumo Client startup item for all users of the system. Use this flag to prevent the creation of the startup item. If you use this flag, we've documented some [strategies](#client-autostart-strategies) to launch the Kumo Client when a user session starts.
 
 ### Notes
 
