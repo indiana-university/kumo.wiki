@@ -3,7 +3,7 @@ The Kumo Access Broker Agent is a Windows service that provides integrated, doma
 ## Requirements
 
 * Windows Server 2008+, joined to your domain
-* .Net 4.5 Framework
+* .Net 4.8 Framework
 * A valid, single-domain SSL certificate that supports both Client and Server Authentication
 
 ## Recommended System Configuration
