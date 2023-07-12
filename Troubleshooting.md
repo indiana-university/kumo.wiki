@@ -7,6 +7,10 @@ When the Access Broker service starts it attempts to contact the Portal and regi
 * Confirm that the Access Broker VM can reach the public internet. The Access Broker service must be able to contact the portal over HTTPS in order to start.
 * Confirm that the Access Broker certificate is valid for Client Authentication and Server Authentication. The Access Broker and Portal perform mutual certificate authentication upon establishing a connection. If the Access Broker certificate is not valid for Client Authentication the mutual certificate authentication will fail.
 
+#### Installer fails with message, "NET Runtime version : 4.0.30319.0 - This application could not be started. This application requires one of the following versions of the .NET Framework: .NETFramework,Version=v4.8 Do you want to install this .NET Framework version now?"
+
+* You need to install the .NetFramework version 4.8 in your Access Broker servers and try re-install the AB agent.
+
 ## Client
 
 #### Client shows message on startup, _"An error occurred while sending the request."_
