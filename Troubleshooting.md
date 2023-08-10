@@ -9,7 +9,7 @@ When the Access Broker service starts it attempts to contact the Portal and regi
 
 #### Installer fails with message, "NET Runtime version : 4.0.30319.0 - This application could not be started. This application requires one of the following versions of the .NET Framework: .NET Framework, Version=v4.8 Do you want to install this .NET Framework version now?"
 
-* You need to install the .NET Framework version 4.8 in your Access Broker servers see [Installing .NET Framework 4.8](https://github.com/indiana-university/kumo/wiki/Troubleshooting#Installing-.NET-Framework-4.8)  and try re-install the AB agent.
+* You need to install the .NET Framework version 4.8 in your Access Broker servers see [Installing .NET Framework 4.8](https://github.com/indiana-university/kumo/wiki/Troubleshooting#installing-net-framework-48)  and try re-install the AB agent.
 
 ## Adding TLS 1.2 Support on Windows Server and Installing .NET Framework 4.8
 
