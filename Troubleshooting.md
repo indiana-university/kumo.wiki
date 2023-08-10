@@ -7,9 +7,78 @@ When the Access Broker service starts it attempts to contact the Portal and regi
 * Confirm that the Access Broker VM can reach the public internet. The Access Broker service must be able to contact the portal over HTTPS in order to start.
 * Confirm that the Access Broker certificate is valid for Client Authentication and Server Authentication. The Access Broker and Portal perform mutual certificate authentication upon establishing a connection. If the Access Broker certificate is not valid for Client Authentication the mutual certificate authentication will fail.
 
-#### Installer fails with message, "NET Runtime version : 4.0.30319.0 - This application could not be started. This application requires one of the following versions of the .NET Framework: .NETFramework,Version=v4.8 Do you want to install this .NET Framework version now?"
+#### Installer fails with message, "NET Runtime version : 4.0.30319.0 - This application could not be started. This application requires one of the following versions of the .NET Framework: .NET Framework, Version=v4.8 Do you want to install this .NET Framework version now?"
 
-* You need to install the .NetFramework version 4.8 in your Access Broker servers and try re-install the AB agent.
+* You need to install the .NET Framework version 4.8 in your Access Broker servers see [Installing .NET Framework 4.8](https://github.com/indiana-university/kumo/wiki/Troubleshooting#Installing-.NET-Framework-4.8)  and try re-install the AB agent.
+
+## Adding TLS 1.2 Support on Windows Server and Installing .NET Framework 4.8
+
+The steps to add support for TLS 1.2 on a Windows Server and install .NET Framework 4.8.
+
+## Enabling TLS 1.2 Support
+
+### Step 1: Open Registry Editor
+
+1. Press `Win + R` to open the "Run" dialog.
+2. Type `regedit` and press Enter to open the Registry Editor.
+
+### Step 2: Navigate to TLS Settings
+
+1. In the Registry Editor, navigate to the following key:
+   ```
+   HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols
+   ```
+
+### Step 3: Create TLS 1.2 Key
+
+1. Right-click on the "Protocols" key.
+2. Choose `New` and then `Key`.
+3. Name the new key as `TLS 1.2`.
+
+### Step 4: Modify TLS 1.2 Settings
+
+1. Right-click on the `TLS 1.2` key.
+2. Choose `New` and then `Key`.
+3. Name the new key as `Client`.
+4. Right-click on the `Client` key.
+5. Choose `New` and then `DWORD (32-bit) Value`.
+6. Name the new DWORD as `DisabledByDefault`.
+7. Double-click on `DisabledByDefault` and set its value to `0`.
+8. Right-click again on the `Client` key.
+9. Choose `New` and then `DWORD (32-bit) Value`.
+10. Name the new DWORD as `Enabled`.
+11. Double-click on `Enabled` and set its value to `1`.
+12. Repeat steps 3 to 11 for the `Server` key.
+
+### Step 5: Restart the Server
+
+1. After making the changes, close the Registry Editor.
+2. Restart the Windows Server for the changes to take effect.
+
+## Installing .NET Framework 4.8
+
+### Step 1: Download the Installer
+
+Download the Installer from the official [Microsoft .NET Framework 4.8 download page](https://dotnet.microsoft.com/en-us/download/dotnet-framework/thank-you/net48-web-installer).
+
+### Step 2: Run the Installer
+
+1. Locate the downloaded installer file (`ndp48-web.exe`).
+2. Double-click the installer to run it.
+
+### Step 3: Follow the Installation Wizard
+
+1. The .NET Framework 4.8 installation wizard will appear.
+2. Read and accept the terms of the license agreement.
+3. Choose the installation path or keep the default path.
+4. Click `Install` to begin the installation process.
+
+### Step 4: Verify Installation
+
+1. Once the installation is complete, the wizard will display a completion message.
+2. Restart your computer to ensure that the changes are applied.
+
+You have successfully enabled TLS 1.2 support on your Windows Server and installed .NET Framework 4.8. Now try [installing Access Broker installer](https://github.com/indiana-university/kumo/wiki/Access-Broker-Agent-Setup#installation-process).
 
 ## Client
 
