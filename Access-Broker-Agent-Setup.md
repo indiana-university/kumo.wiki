@@ -4,7 +4,7 @@ The Kumo Access Broker Agent is a Windows service that provides integrated, doma
 
 * Windows Server 2008+, joined to your domain
 * .NET Framework 4.8
-* Server should Support TLS 1.2 See [instruction for Adding TLS 1.2 Support on Windows Server and Installing .NET Framework 4.8](https://github.com/indiana-university/kumo/wiki/Troubleshooting#adding-tls-12-support-on-windows-server-and-installing-net-framework-48-runtime)
+* Server should Support TLS 1.2 See [instruction for Adding TLS 1.2 Support on Windows Server and Installing .NET Framework 4.8 Runtime](https://github.com/indiana-university/kumo/wiki/Troubleshooting#adding-tls-12-support-on-windows-server-and-installing-net-framework-48-runtime)
 * A valid, single-domain SSL certificate that supports both Client and Server Authentication
 
 ## Recommended System Configuration
