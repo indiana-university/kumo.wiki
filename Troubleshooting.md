@@ -9,11 +9,11 @@ When the Access Broker service starts it attempts to contact the Portal and regi
 
 #### Installer fails with message, "NET Runtime version : 4.0.30319.0 - This application could not be started. This application requires one of the following versions of the .NET Framework: .NET Framework, Version=v4.8 Do you want to install this .NET Framework version now?"
 
-* You need to install the .NET Framework version 4.8 in your Access Broker servers see [Installing .NET Framework 4.8](https://github.com/indiana-university/kumo/wiki/Troubleshooting#installing-net-framework-48)  and try re-install the AB agent.
+* You need to install the .NET Framework version 4.8 in your Access Broker servers see [Installing .NET Framework 4.8](https://github.com/indiana-university/kumo/wiki/Troubleshooting#installing-net-framework-48-runtime)  and try re-install the AB agent.
 
-## Adding TLS 1.2 Support on Windows Server and Installing .NET Framework 4.8
+## Adding TLS 1.2 Support on Windows Server and Installing .NET Framework 4.8 Runtime
 
-The steps to add support for TLS 1.2 on a Windows Server and install .NET Framework 4.8.
+The steps to add support for TLS 1.2 on a Windows Server and install .NET Framework 4.8 Runtime.
 
 ## Enabling TLS 1.2 Support
 
@@ -55,7 +55,7 @@ The steps to add support for TLS 1.2 on a Windows Server and install .NET Framew
 1. After making the changes, close the Registry Editor.
 2. Restart the Windows Server for the changes to take effect.
 
-## Installing .NET Framework 4.8
+## Installing .NET Framework 4.8 Runtime
 
 ### Step 1: Download the Installer
 
@@ -78,7 +78,7 @@ Download the Installer from the official [Microsoft .NET Framework 4.8 download 
 1. Once the installation is complete, the wizard will display a completion message.
 2. Restart your computer to ensure that the changes are applied.
 
-You have successfully enabled TLS 1.2 support on your Windows Server and installed .NET Framework 4.8. Now try [installing Access Broker installer](https://github.com/indiana-university/kumo/wiki/Access-Broker-Agent-Setup#installation-process).
+You have successfully enabled TLS 1.2 support on your Windows Server and installed .NET Framework 4.8 Runtime. Now try [installing Access Broker installer](https://github.com/indiana-university/kumo/wiki/Access-Broker-Agent-Setup#installation-process).
 
 ## Client
 
