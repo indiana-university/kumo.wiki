@@ -1,3 +1,44 @@
+**2024.10.18** (18 October 2024)
+
+*  Streamlined the installation with the latest framework for faster, more reliable setups.
+
+**2024.3.27** (27 March 2024)
+
+* Revised installers' digital signatures. 
+
+**2023.7.20** (20 July 2023)
+
+* Resolves the client crashes encountered on Windows 11.
+
+**3.5.0** (01/03/2023)
+
+* Upgraded to NET 4.8 and NET Standard 2.0.
+
+**3.4.7** (06/22 /2022)
+
+*  Fix the denial of service vulnerability.
+
+**3.4.6** (04/14/2022)
+ 
+ * Fixed incorrect content length in Google Drive.
+
+
+**3.4.5** (11/30/2021)
+
+* Fixed: The installer has been fixed to work with FIPS-enabled Windows machines.
+
+**3.4.4** (11//22/2021)
+
+* Resolved an issue with Kumo-Client app versioning.
+
+**3.4.3** (11/19/2021)
+
+* Fixed:  incorrect timestamps on drive items.
+
+**3.4.0** (09/13/2021)
+
+* File dialog closing/crashing silently when trying to open/select a file from a virtual drive.
+
 **3.3.4** (**05/14/2021**)
 
 *  Added support for Google Drive and OneDrive folders with more than 1000 files.
