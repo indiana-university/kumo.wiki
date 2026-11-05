@@ -4,8 +4,10 @@
 
 When the Access Broker service starts it attempts to contact the Portal and register itself for use. The service will fail to start if this process can't complete.
 
-* Confirm that the Access Broker VM can reach the public internet. The Access Broker service must be able to contact the portal over HTTPS in order to start.
-* Confirm that the Access Broker certificate is valid for Client Authentication and Server Authentication. The Access Broker and Portal perform mutual certificate authentication upon establishing a connection. If the Access Broker certificate is not valid for Client Authentication the mutual certificate authentication will fail.
+* Confirm that the Access Broker VM can reach the Kumo Portal over HTTPS. The Access Broker service must be able to contact the Portal in order to start.
+* Confirm that the Access Broker certificate is valid for Server Authentication, has the Broker's FQDN as its subject name, and is in the `LocalMachine\Personal` store with an accessible private key.
+* If you are running a version older than 2026.7.7, the certificate must also be valid for Client Authentication, because those versions use mutual certificate authentication with the Portal. Upgrading to 2026.7.7 or later removes this requirement.
+
 
 #### Installer fails with message, "NET Runtime version : 4.0.30319.0 - This application could not be started. This application requires one of the following versions of the .NET Framework: .NET Framework, Version=v4.8 Do you want to install this .NET Framework version now?"
 
@@ -126,7 +128,7 @@ By default a startup item is created for all users that will automatically launc
 
 It's also somewhat common for the client to be launched with elevated privileges, even if the user is not logged in as an administrator. As a result the storage can be mounted in such a way that it is not visible/available in the user's desktop session. The Kumo Client is able to detect that this is happening and will log it to the Windows Application log with the message, *The Kumo client has been launched with elevated permissions. If the user's desktop session is running with normal permissions then the drives mounted by Kumo will not be visible in Windows Explorer.*
 
-The best way that we've found to resolve both of these scenarios is to launch the Client using a Scheduled Task that executes immediately after login. Please refer to [Client Setup: Windows](https://github.com/indiana-university/kumo/wiki/Client-Setup:-Windows#with-uac-enabled) for information on how to create and configure this Scheduled Task.
+The best way that we've found to resolve both of these scenarios is to launch the Client using a Scheduled Task that executes immediately after login. Please refer to [Client Setup: Windows](https://github.com/indiana-university/kumo/wiki/Client-Setup:-Windows#autostart-with-uac-enabled) for information on how to create and configure this Scheduled Task.
 
 #### Windows: No drives are mapped and you see the error *“A volume has been accessed for which a file system driver is required that has not yet been loaded”* in the Windows Application event logs
 
