@@ -10,7 +10,7 @@ This document provides a checklist and guidance for configuring DNS, SSL certifi
 - [ ] Procure Server Authentication SSL certificate for your Kumo domain 
 - [ ] Send SSL certificate details to your Kumo service contact at Indiana University 
 - [ ] Secure unique domain name for each Accesss Broker (min: 1, recommended: 2) 
-- [ ] Secure Client + Server Authentication SSL certificate for each Access Broker. The certificate subject name must correspond to the Access Broker domain name (no wildcard certificates.)
+- [ ] Secure a Server Authentication SSL certificate for each Access Broker. The certificate subject name must correspond to the Access Broker domain name (no wildcard certificates.) Client Authentication is not required as of Access Broker Agent 2026.7.7.
 
 ### Federated Authentication
 - [ ] Configure federation trust between your IdP and Kumo’s SP. 
@@ -34,15 +34,18 @@ Portal Certificate Requirements:
 * Must be signed by a Trusted Root CA (e.g. InCommon)
 * Must be valid for Server Authentication
 
-### Access Broker Certificate 
-Each Kumo Access Broker must be secured with a Client + Server Authentication SSL certificate. The Client Authentication attribute is used to facilitate Mutual Certificate Authentication between the Access Broker and Portal web services. The Server Authentication attribute secures communication between the Access Broker and Kumo Client. 
+### Access Broker Certificate
+Each Kumo Access Broker must be secured with a Server Authentication SSL certificate. The Server Authentication attribute secures communication between the Access Broker and Kumo Client.
+
+As of Access Broker Agent 2026.7.7 the Access Broker authenticates to the Kumo Portal with an HMAC-SHA256 signed request header rather than mutual TLS, so the Client Authentication attribute is no longer needed. See [Access Broker Agent Setup](https://github.com/indiana-university/kumo/wiki/Access-Broker-Agent-Setup#note-on-certificate-requirements-applies-to-version-202677-and-later) for background.
 
 Access Broker Certificate Requirements:
 * Must be signed by a Trusted Root CA (e.g. InCommon)
-* Must be valid for Client Authentication + Server Authentication,
+* Must be valid for Server Authentication (`1.3.6.1.5.5.7.3.1`)
 * Must have a `Subject Name` that is the same as the FQDN of the VM host on which the Access Broker service will run. (It cannot be a wildcard certificate.)
 * Must be imported to the Local Machine / Personal (My) certificate store.
 
+*Note:* Brokers running a version older than 2026.7.7 still require a certificate with both Server Authentication and Client Authentication. Upgrade the Broker before renewing the certificate.
 ## Federated Authentication 
 Federated authentication allows your users to securely log in to the Kumo portal using your institution’s login/SSO service.  You may need to consult your institution’s Identity Provider (IdP) documentation in order to complete some of these tasks. 
 
