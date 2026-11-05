@@ -2,7 +2,7 @@ The Kumo Access Broker Agent is a Windows service that provides integrated, doma
 
 ## Requirements
 
-* Windows Server 2008+, joined to your domain
+* Windows Server 2019 or newer, joined to your domain *(older versions back to Windows Server 2012 R2 are still supported, but no longer recommended for new deployments)*
 * .NET Framework 4.8
 * Server should Support TLS 1.2 See [instruction for Adding TLS 1.2 Support on Windows Server and Installing .NET Framework 4.8 Runtime](https://github.com/indiana-university/kumo/wiki/Troubleshooting#adding-tls-12-support-on-windows-server-and-installing-net-framework-48-runtime)
 * **A valid, single-domain TLS certificate for the Access Broker's hostname with the Server Authentication EKU (`1.3.6.1.5.5.7.3.1`).** Any publicly trusted CA (e.g., InCommon / Sectigo). **Client Authentication EKU is no longer required** as of version 2026.7.7 (see note below).
